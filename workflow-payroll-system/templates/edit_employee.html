@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Employee</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            background:#f4f7fc;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            width:500px;
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            box-shadow:0 0 15px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:25px;
+            color:#0d6efd;
+        }
+
+        form{
+            display:flex;
+            flex-direction:column;
+            gap:15px;
+        }
+
+        input{
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:10px;
+            font-size:16px;
+        }
+
+        button{
+            padding:12px;
+            background:#0d6efd;
+            color:white;
+            border:none;
+            border-radius:10px;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#084298;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Edit Employee</h1>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input type="text" name="name" value="{{ employee.name }}" required>
+
+            <input type="email" name="email" value="{{ employee.email }}" required>
+
+            <input type="text" name="department" value="{{ employee.department }}" required>
+
+            <input type="number" name="salary" value="{{ employee.salary }}" required>
+
+            <input type="text" name="address" value="{{ employee.address }}">
+
+            <input type="text" name="phone" value="{{ employee.phone }}">
+
+            <input type="date" name="joining_date" value="{{ employee.joining_date|date:'Y-m-d' }}">
+
+            <button type="submit">Update Employee</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

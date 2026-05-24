@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reports Dashboard</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background:rgba(14, 76, 74, 1);
+            margin:0;
+            padding:0;
+        }
+
+        .container{
+            width:90%;
+            margin:40px auto;
+            background:rgba(191, 175, 175, 1);
+            padding:30px;
+            border-radius:12px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            color:rgba(12, 11, 11, 1);
+            margin-bottom:20px;
+        }
+
+        .back-btn{
+            display:inline-block;
+            background:rgba(12, 10, 10, 1);
+            color:white;
+            padding:10px 18px;
+            border-radius:8px;
+            text-decoration:none;
+            margin-bottom:20px;
+            font-weight:bold;
+        }
+
+        .buttons{
+            margin-bottom:25px;
+        }
+
+        .nav-btn{
+            background:rgba(61, 75, 96, 1);
+            color:white;
+            padding:10px 18px;
+            border-radius:8px;
+            text-decoration:none;
+            margin-right:10px;
+            font-weight:bold;
+        }
+
+        .nav-btn:hover{
+            background:rgba(63, 74, 92, 1);
+        }
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:20px;
+        }
+
+        .card{
+            background:linear-gradient(to right,#003cff,#004dff);
+            color:rgba(10, 9, 9, 1);
+            padding:30px;
+            border-radius:15px;
+        }
+
+        .card h2{
+            margin:0;
+            font-size:40px;
+        }
+
+        .card p{
+            margin-top:10px;
+            font-size:22px;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/dashboard/" class="back-btn">
+        ← Back
+    </a>
+
+    <h1>REPORTS DASHBOARD</h1>
+
+    <div class="buttons">
+
+        <a href="/dashboard/" class="nav-btn">
+            Dashboard
+        </a>
+
+        <a href="/employees/" class="nav-btn">
+            Employees
+        </a>
+
+        <a href="/attendance/" class="nav-btn">
+            Attendance
+        </a>
+
+        <a href="/tasks/" class="nav-btn">
+            Tasks
+        </a>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>
+                {{ total_employees }}
+            </h2>
+
+            <p>Total Employees</p>
+        </div>
+
+
+        <div class="card">
+            <h2>
+                ₹ {{ total_salary }}
+            </h2>
+
+            <p>Total Salary</p>
+        </div>
+
+
+        <div class="card">
+
+            <h2 style="color:lightgreen;">
+                {{ present_count }}
+            </h2>
+
+            <p>Present Employees</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2 style="color:red;">
+                {{ absent_count }}
+            </h2>
+
+            <p>Absent Employees</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2 style="color:orange;">
+                {{ total_tasks }}
+            </h2>
+
+            <p>Total Tasks</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

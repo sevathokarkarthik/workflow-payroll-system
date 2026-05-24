@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Workflow Payroll System</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#f4f7fc;
+        }
+
+        .container{
+            width:900px;
+            height:550px;
+            background:white;
+            border-radius:20px;
+            overflow:hidden;
+            display:flex;
+            box-shadow:0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .left{
+            width:45%;
+            background:linear-gradient(to bottom,#0047ff,#0066ff);
+            color:white;
+            padding:40px;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+        }
+
+        .left h1{
+            font-size:60px;
+            margin-bottom:20px;
+        }
+
+        .left p{
+            font-size:22px;
+            margin-bottom:30px;
+        }
+
+        .card{
+            background:white;
+            color:black;
+            padding:25px;
+            border-radius:15px;
+        }
+
+        .card h2{
+            color:#0047ff;
+            margin-bottom:15px;
+        }
+
+        .card p{
+            font-size:20px;
+            margin:10px 0;
+        }
+
+        .right{
+            width:55%;
+            padding:60px;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+        }
+
+        .right h1{
+            font-size:55px;
+            margin-bottom:10px;
+        }
+
+        .right p{
+            color:gray;
+            margin-bottom:30px;
+            font-size:20px;
+        }
+
+        input{
+            width:100%;
+            padding:15px;
+            margin-bottom:20px;
+            border:1px solid #ccc;
+            border-radius:10px;
+            font-size:18px;
+        }
+
+        button{
+            width:100%;
+            padding:15px;
+            background:#0047ff;
+            color:white;
+            border:none;
+            border-radius:10px;
+            font-size:20px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0033cc;
+        }
+
+        .error{
+            color:red;
+            margin-top:15px;
+            text-align:center;
+        }
+
+        .footer{
+            margin-top:20px;
+            text-align:center;
+            color:gray;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+
+        <h1>Workflow Payroll System</h1>
+
+        <p>Employee Management & Payroll Dashboard</p>
+
+        <div class="card">
+
+            <h2>Dashboard Overview</h2>
+
+            <p>Total Employees : 120</p>
+
+            <p>Payroll Processed : ₹4,50,000</p>
+
+            <p>Tasks Completed : 87%</p>
+
+        </div>
+
+    </div>
+
+    <div class="right">
+
+        <h1>Welcome Back</h1>
+
+        <p>Login to access your account</p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input type="text" name="username" placeholder="Enter Username" required>
+
+            <input type="password" name="password" placeholder="Enter Password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        {% if error %}
+
+            <div class="error">
+
+                {{ error }}
+
+            </div>
+
+        {% endif %}
+
+        <div class="footer">
+
+            Workflow Payroll Management System
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

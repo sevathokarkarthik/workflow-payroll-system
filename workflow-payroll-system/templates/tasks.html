@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Tasks</title>
+
+    <style>
+
+        body{
+    background:rgba(155, 202, 244, 1);
+    font-family:Arial;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    margin-top:40px;
+    background:rgba(157, 103, 103, 1);
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    color:rgba(8, 8, 9, 1);
+    margin-bottom:30px;
+}
+
+.task-form{
+    display:flex;
+    gap:15px;
+    margin-bottom:30px;
+}
+
+.task-form input,
+.task-form select{
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+.task-form button{
+    background:#0d47ff;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-bottom:20px;
+    padding:10px 20px;
+    background:#222;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#0d47ff;
+    color:white;
+    padding:15px;
+    padding:15px;
+}
+
+
+table td{
+    padding:15px;
+    border-bottom:1px solid #ddd;
+    font-size:22px;
+    text-align:center;
+}
+
+
+        button{
+            background:#0047ff;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            border-radius:5px;
+        }
+
+        select,input{
+            padding:10px;
+            margin-right:10px;
+        }
+        .back-btn{
+    display:inline-block;
+    margin-bottom:20px;
+    padding:10px 20px;
+    background:#333;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.back-btn:hover{
+    background:#000;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/dashboard/" class="back-btn">← Back</a>
+
+   <h1s tyle="font-size:45px; text-align:center;">
+    Tasks Management History
+</h1>
+
+    <form method="POST" class="task-form">
+        {% csrf_token %}
+
+        <select name="employee" required>
+            <option value="">Select Employee</option>
+
+            {% for employee in employees %}
+            <option value="{{ employee.id }}">
+                {{ employee.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <input type="text"
+               name="title"
+               placeholder="Enter Task Title"
+               required>
+
+        <select name="status">
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+            <option value="In Progress">In Progress</option>
+        </select>
+
+        <button type="submit">
+            Add Task
+        </button>
+    </form>
+
+    <table>
+
+        <tr>
+           <th style="font-size:28px; text-align:center;">
+    Employee
+</th>
+
+<th style="font-size:28px; text-align:center;">
+    Task
+</th>
+
+<th style="font-size:28px; text-align:center;">
+    Status
+</th>
+        </tr>
+
+        {% for task in tasks %}
+
+        <tr>
+            <td>{{ task.employee.name }}</td>
+
+            <td>{{ task.title}}</td>
+
+            <td>
+                {% if task.status == "Completed" %}
+                    <span style="color:lightgreen;font-weight:bold;">
+                        {{ task.status }}
+                    </span>
+
+                {% elif task.status == "Pending" %}
+                    <span style="color:orange;font-weight:bold;">
+                        {{ task.status }}
+                    </span>
+
+                {% else %}
+                    <span style="color:skyblue;font-weight:bold;">
+                        {{ task.status }}
+                    </span>
+                {% endif %}
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>
